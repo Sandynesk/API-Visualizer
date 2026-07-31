@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon Clone - API Visualizer</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #EAEDED;
+        }
+        /* Custom scrollbar to blend in */
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #c1c1c1; border-radius: 4px; }
+        
+        .amazon-link:hover { text-decoration: underline; color: #c45500; cursor: pointer; }
+    </style>
+</head>
+<body class="text-[#0f1111] min-h-screen">
+    
+    <!-- Navbar Top -->
+    <nav class="bg-[#131921] text-white flex flex-col sm:flex-row items-center p-2 sm:p-3 gap-4">
+        <!-- Logo -->
+        <div class="flex items-center gap-1 border border-transparent hover:border-white p-1 rounded cursor-pointer shrink-0">
+            <span class="text-2xl font-bold tracking-tighter">amazon</span><span class="text-sm mt-2 font-medium">.com.br</span>
+        </div>
+        
+        <!-- Botão Sutil de Voltar (Imitando o bloco de Localização da Amazon) -->
+        <a href="../index.html" class="hidden sm:flex border border-transparent hover:border-white p-1 pb-1.5 rounded items-end gap-0.5 cursor-pointer text-white no-underline shrink-0" title="Voltar ao Dashboard">
+            <svg class="w-5 h-5 mb-0.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+            </svg>
+            <div class="flex flex-col justify-end">
+                <span class="text-[11px] leading-3 text-gray-300">Voltar para</span>
+                <span class="text-sm font-bold leading-4">Dashboard</span>
+            </div>
+        </a>
+        
+        <!-- Search Bar -->
+        <div class="flex-1 w-full flex h-10 rounded-md overflow-hidden bg-white focus-within:ring-2 focus-within:ring-[#f90]">
+            <button class="bg-[#f3f3f3] text-gray-700 px-3 text-sm border-r border-gray-300 hover:bg-gray-200 hidden md:block">Todos</button>
+            <input type="text" class="flex-1 px-3 text-black outline-none placeholder-gray-500" placeholder="Pesquisa Amazon.com.br">
+            <button class="bg-[#febd69] hover:bg-[#f3a847] px-4 flex items-center justify-center cursor-pointer">
+                <svg class="w-5 h-5 text-gray-900" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+            </button>
+        </div>
+        
+        <!-- Nav Links Right -->
+        <div class="flex items-center gap-2 shrink-0">
+            <div class="border border-transparent hover:border-white p-2 rounded flex flex-col justify-center cursor-pointer hidden md:flex">
+                <span class="text-[11px] leading-3 text-gray-300">Olá, Faça seu login</span>
+                <span class="text-sm font-bold leading-4">Contas e Listas</span>
+            </div>
+            
+            <div class="border border-transparent hover:border-white p-2 rounded flex flex-col justify-center cursor-pointer hidden lg:flex">
+                <span class="text-[11px] leading-3 text-gray-300">Devoluções</span>
+                <span class="text-sm font-bold leading-4">e Pedidos</span>
+            </div>
+            
+            <div class="border border-transparent hover:border-white p-2 rounded flex items-center gap-1 cursor-pointer relative">
+                <div class="relative">
+                    <svg class="w-9 h-9" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                    <span id="nav-cart-count" class="text-[#f08804] font-bold absolute top-[-4px] left-1/2 -translate-x-1/2">0</span>
+                </div>
+                <span class="text-sm font-bold mt-3">Carrinho</span>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Navbar Sub -->
+    <div class="bg-[#232f3e] text-white flex items-center px-4 py-1.5 text-sm font-medium gap-5 overflow-x-auto whitespace-nowrap">
+        <a href="#" class="hover:border-white border border-transparent p-1 -m-1 rounded">Todas</a>
+        <a href="#" class="hover:border-white border border-transparent p-1 -m-1 rounded">Venda na Amazon</a>
+        <a href="#" class="hover:border-white border border-transparent p-1 -m-1 rounded">Ofertas do Dia</a>
+        <a href="#" class="hover:border-white border border-transparent p-1 -m-1 rounded">Prime</a>
+        <a href="#" class="hover:border-white border border-transparent p-1 -m-1 rounded">Eletrônicos</a>
+    </div>
+
+    <!-- Main Container -->
+    <main class="max-w-[1500px] mx-auto px-4 py-6">
+        
+        <!-- Header Section -->
+        <div class="mb-4 bg-white p-3 rounded shadow-sm border border-gray-200">
+            <h1 class="text-lg md:text-xl font-bold">1-16 de mais de 1.000 resultados para "smartphones"</h1>
+            <p class="text-sm text-gray-600 mt-1">Simulação de e-commerce consumindo DummyJSON API.</p>
+        </div>
+
+        <div class="flex flex-col lg:flex-row gap-6 items-start">
+            <!-- Coluna de Produtos (Esquerda) -->
+            <div class="flex-1 w-full">
+                <div id="ecommerce-products-container" class="flex flex-col gap-4">
+                    <!-- Cards dinâmicos inseridos via JavaScript -->
+                </div>
+            </div>
+
+            <!-- Coluna do Carrinho (Direita) - Estilo Amazon Subtotal Panel -->
+            <div class="w-full lg:w-[300px] shrink-0">
+                <div class="bg-white border border-gray-300 p-5 font-sans rounded">
+                    <!-- Loading state for Cart ID -->
+                    <div class="flex justify-between items-center mb-3 pb-3 border-b border-gray-200">
+                        <h3 class="text-lg font-medium text-[#0f1111]">Resumo</h3>
+                        <span id="cart-id-badge" class="text-xs text-gray-500">ID: --</span>
+                    </div>
+
+                    <div class="text-lg font-medium text-[#0f1111] mb-1">
+                        Subtotal (<span id="cart-total-quantity">0</span> itens): 
+                        <span id="cart-discounted-total" class="font-bold text-[#B12704]">$0.00</span>
+                    </div>
+                    
+                    <div class="flex gap-2 items-start text-sm mb-4">
+                        <input type="checkbox" class="mt-1 cursor-pointer">
+                        <span>Este pedido contém um presente</span>
+                    </div>
+
+                    <button id="checkout-btn" class="w-full py-2 bg-[#ffd814] hover:bg-[#F7CA00] border border-[#FCD200] rounded-full text-sm font-medium shadow-sm transition-colors mb-3 cursor-pointer">
+                        Fechar pedido
+                    </button>
+                    
+                    <button id="clear-cart-btn" class="w-full py-1.5 bg-gray-100 hover:bg-gray-200 border border-gray-300 rounded text-xs text-gray-700 transition-colors cursor-pointer">
+                        Esvaziar Carrinho
+                    </button>
+
+                    <!-- Itens resumidos (mini list) -->
+                    <div class="mt-6 border-t border-gray-200 pt-4">
+                        <h4 class="text-sm font-bold text-[#0f1111] mb-3">Itens no carrinho:</h4>
+                        <div id="cart-items-container" class="space-y-4 max-h-[300px] overflow-y-auto custom-scrollbar pr-2">
+                            <div class="text-center py-4 text-gray-500 text-sm">
+                                Carregando itens...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal de Sucesso -->
+    <div id="success-modal" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center hidden">
+        <div class="bg-white border border-gray-300 max-w-sm w-full mx-4 rounded-lg p-6 text-center shadow-xl relative">
+            <div class="w-12 h-12 rounded-full bg-green-100 text-green-600 flex items-center justify-center mx-auto mb-4">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+            </div>
+            <h3 class="text-lg font-bold text-[#0f1111] mb-2">Pedido Concluído</h3>
+            <p class="text-sm text-gray-600 mb-6">Esta é uma simulação. Seu carrinho DummyJSON foi processado e zerado.</p>
+            <button id="close-modal-btn" class="w-full py-2 bg-[#ffd814] hover:bg-[#F7CA00] border border-[#FCD200] rounded-full text-sm font-medium shadow-sm transition-colors cursor-pointer">
+                Continuar comprando
+            </button>
+        </div>
+    </div>
+
+    <!-- Script de Integração -->
+    <script type="module" src="../script.js"></script>
+</body>
+</html>
