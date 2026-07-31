@@ -24,6 +24,20 @@ export async function fetchProductsByIdAPI(id) {
     }
 }
 
+export async function searchProductByNameAPI(name) {
+
+    if(!name) return;
+
+    try{
+        const response = await fetch(`https://dummyjson.com/products/search?q=${name}`);
+        const data = await response.json();
+        
+        renderAPI(data.products);
+    }catch(error){
+        console.error(`Erro ao buscar produto ${name}:`, error);
+    }
+}
+
 // Renderiza a lista completa de produtos
 function renderAPI(productsList) {
     const container = document.getElementById('products-container');
@@ -34,6 +48,7 @@ function renderAPI(productsList) {
     const totalProducts = productsList.length;
     const hasMore = totalProducts > INITIAL_COUNT;
 
+    // função para renderizar os produtos
     const renderGrid = () => {
         container.innerHTML = '';
 
@@ -147,3 +162,53 @@ function renderProductByIdAPI(product) {
 
     container.appendChild(card);
 }
+
+export function searchProduct(product) {
+
+    // só o tratamento de erro pra caso seja espaço vazio
+    if (!product || product.trim() === '') {
+        fetchProductsAPI();
+        return;
+    }
+
+    try{
+        
+        const container = document.getElementById('products-container');
+        if(!container) return;
+        container.innerHTML = '';
+    
+        if(!isNaN(product)){
+            fetchProductsByIdAPI(product);
+        }else{
+            searchProductByNameAPI(product);
+        }
+
+    }catch(error){
+        console.log(error);
+    }
+
+
+
+
+    
+    
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    const searchInput = document.getElementById('product-search-input');
+    
+    if (searchInput) {
+        let debounceTimer;
+
+        // Ouve cada letra digitada no input
+        searchInput.addEventListener('input', () => {
+            // Cancela a busca agendada anteriormente
+            clearTimeout(debounceTimer);
+
+            // Agenda uma nova busca para daqui a 500ms (meio segundo)
+            debounceTimer = setTimeout(() => {
+                searchProduct(searchInput.value);
+            }, 500); // 500 milissegundos
+        });
+    }
+});
